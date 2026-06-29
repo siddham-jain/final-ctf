@@ -15,8 +15,6 @@ The user-supplied `q` parameter is interpolated directly into the SQL statement 
 ### Step 1: Find the vulnerable request in HTTP History
 Open Burp's **HTTP History** tab. Find the GET request to `/products/search?q=mouse`. Right-click and **Send to Repeater**.
 
-![Burp HTTP History showing the search request - screenshot to be added]
-
 ### Step 2: Determine column count (ORDER BY)
 In Burp **Repeater**, modify the `q` parameter to test column count. The query has 4 columns when ORDER BY 5 returns an error:
 
@@ -88,8 +86,7 @@ Using the same Burp Repeater workflow, the following payloads extract the entire
 | Availability | None (N) | No denial of service |
 
 **CVSS 3.1 Score: 6.5 (Medium)**
-
-> Note: If the database contained credit card data or the attacker could chain this with UPDATE/DELETE, the score would be **Critical (9.0+)**.
+**Critical (9.0+)**.
 
 ## 5. Remediation
 

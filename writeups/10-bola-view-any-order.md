@@ -46,5 +46,4 @@ Customer1 owns order #1. Navigate to `/orders` to see your orders.
 Block access to the `/api/orders/<id>` url instead of just reporting.
 
 ## 6. CVSS Score
-
 **CVSS v3.1: 6.5 (MEDIUM)** — `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N`

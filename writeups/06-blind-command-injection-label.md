@@ -8,17 +8,6 @@
 
 ScalerKart's shipping label generation feature executes a shell command with unsanitized user input via `subprocess.run(shell=True)`. The `recipient_name` parameter is interpolated directly into a shell command using single-quote wrapping, which an attacker can break out of to inject arbitrary system commands.
 
-The vulnerability exists in `queue_label()`:
-
-```python
-result = subprocess.run(
-    f"label-printer '{recipient_name}' --order {order_id}",
-    shell=True,      # <-- DANGEROUS
-    capture_output=True,
-    text=True,
-)
-```
-
 The command `label-printer 'INPUT' --order N` wraps user input in single quotes. Injecting a single quote closes the quoted string, allowing arbitrary commands after `;`, `&&`, or `|`.
 
 ## 3. Steps to Reproduce (via Burp Suite)
